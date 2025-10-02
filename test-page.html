@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tab Locker Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 { color: #fff; text-align: center; }
+        .test-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        .info-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Tab Locker Test Page</h1>
+        
+        <div class="info-box">
+            <h3>Test Instructions:</h3>
+            <ol>
+                <li><strong>Set up password</strong> in the extension popup</li>
+                <li><strong>Lock this tab</strong> using the extension</li>
+                <li><strong>Try refreshing (F5)</strong> - page should remain locked</li>
+                <li><strong>Try navigating away</strong> - should be prevented</li>
+                <li><strong>Enter correct password</strong> to unlock</li>
+            </ol>
+        </div>
+
+        <div class="test-buttons">
+            <button onclick="refreshPage()">🔄 Refresh Test</button>
+            <button onclick="navigateAway()">🌐 Navigate Test</button>
+            <button onclick="showAlert()">⚠️ Alert Test</button>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Expected Behavior When Locked:</strong><br>
+            • Page content should be hidden immediately<br>
+            • Only the lock screen should be visible<br>
+            • All buttons and links should be non-functional<br>
+            • Refresh should not bypass the lock<br>
+            • Only correct password should unlock the tab
+        </div>
+
+        <div class="info-box">
+            <h3>🧪 Interactive Elements:</h3>
+            <p>If you can see and interact with these elements, the tab is <strong>NOT LOCKED</strong>:</p>
+            <ul>
+                <li>✅ This text is visible</li>
+                <li>✅ Buttons above are clickable</li>
+                <li>✅ You can scroll this page</li>
+                <li>✅ You can select this text</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>🔐 Security Test Scenarios:</h3>
+            <p><strong>Try these when tab is locked:</strong></p>
+            <ul>
+                <li>F5 or Ctrl+R (refresh) - should stay locked</li>
+                <li>Clicking browser back/forward buttons</li>
+                <li>Typing in address bar</li>
+                <li>Using keyboard shortcuts</li>
+                <li>Right-clicking for context menu</li>
+                <li>Trying to select text or interact with page</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function refreshPage() {
+            if (confirm('This will refresh the page. If the tab is locked, it should stay locked after refresh.')) {
+                location.reload();
+            }
+        }
+
+        function navigateAway() {
+            if (confirm('This will try to navigate to Google. If locked, it should be prevented.')) {
+                window.location.href = 'https://www.google.com';
+            }
+        }
+
+        function showAlert() {
+            alert('If you can see this alert, the tab is not locked or the lock is not working properly.');
+        }
+
+        // Add some dynamic content to test if JavaScript is blocked when locked
+        document.addEventListener('DOMContentLoaded', () => {
+            const dynamicElement = document.createElement('div');
+            dynamicElement.innerHTML = '<p style="color: #28a745; font-weight: bold;">✅ JavaScript is running - tab is unlocked</p>';
+            dynamicElement.className = 'info-box';
+            document.querySelector('.container').appendChild(dynamicElement);
+
+            // Test if we can modify the page
+            setInterval(() => {
+                const time = new Date().toLocaleTimeString();
+                dynamicElement.innerHTML = `<p style="color: #28a745; font-weight: bold;">✅ JavaScript is running - Current time: ${time}</p>`;
+            }, 1000);
+        });
+
+        // Test event listeners that should be blocked when locked
+        document.addEventListener('click', (e) => {
+            console.log('Click event fired at', new Date().toLocaleTimeString());
+        });
+
+        document.addEventListener('keydown', (e) => {
+            console.log('Key pressed:', e.key, 'at', new Date().toLocaleTimeString());
+        });
+    </script>
+</body>
+</html>

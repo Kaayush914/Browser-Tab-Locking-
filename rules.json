@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "url": "data:text/html,<html><head><style>body{background:#000;margin:0;padding:0;font-family:Arial;color:white;display:flex;align-items:center;justify-content:center;height:100vh;}div{text-align:center;}</style></head><body><div><h2>🔒 Checking lock status...</h2><p>Please wait while we verify your tab access.</p></div></body></html>"
+      }
+    },
+    "condition": {
+      "urlFilter": "*",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Locker",
+  "version": "1.3.0",
+  "description": "Password protect individual tabs with manual lock and auto-lock features. Secure your browsing with custom timeouts.",
+  "permissions": ["storage", "tabs", "scripting", "activeTab", "webNavigation", "management"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Locker - Secure your tabs"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["lock.css", "emergency-block.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "author": "Aayush Kumar"
+}
